@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRIS ENERGY — Paliwo dla Twojego tempa | Sklep Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090B10',
+            charcoal: '#111520',
+            surface: '#161B29',
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.2s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.06)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtelna siatka tła i efekty poświaty */
+    body {
+      background-color: #090B10;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(22, 27, 41, 0.86) 0%, rgba(17, 21, 32, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .glass-nav {
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* Niestandardowy scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232A3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #33405E;
+    }
+
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast-anim {
+      animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+
+  <!-- Górny pasek nawigacji -->
+  <header class="glass-nav sticky top-0 z-40 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo KRIS ENERGY -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <div class="flex items-center gap-2">
+            <span class="font-black tracking-tight text-base sm:text-lg text-white">KRIS ENERGY</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-400/25">
+              Demo GitHub Pages
+            </span>
+          </div>
+          <span class="text-[11px] text-slate-400 hidden sm:block mt-0.5">Paliwo dla Twojego tempa</span>
+        </div>
+      </a>
+
+      <!-- Linki nawigacji -->
+      <nav aria-label="Nawigacja główna" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#smaki" class="hover:text-white transition-colors">Smaki</a>
+        <a href="#zestawy" class="hover:text-white transition-colors">Zestawy</a>
+        <a href="#sklad" class="hover:text-white transition-colors">Skład i energia</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Prawa strona: wskaźnik demo na mniejszych ekranach + przycisk koszyka -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="inline-flex md:hidden items-center px-2 py-1 rounded-lg text-[10px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-400/20">
+          Demo GH
+        </span>
+
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-surface hover:bg-slate-800 border border-slate-700/80 text-white font-semibold text-sm transition-all shadow-md hover:border-cyan-400/50 active:scale-[0.98]"
+          aria-label="Otwórz koszyk"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Koszyk</span>
+          <span
+            id="cart-count-badge"
+            class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-cyan-400 text-slate-950 text-xs font-extrabold flex items-center justify-center transition-transform"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Szybka nawigacja mobilna pod paskiem -->
+    <div class="flex lg:hidden items-center justify-around border-t border-slate-800/80 bg-obsidian/90 px-2 py-1.5 text-xs font-medium text-slate-400">
+      <a href="#smaki" class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Smaki</a>
+      <a href="#zestawy" class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Zestawy</a>
+      <a href="#sklad" class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Skład</a>
+      <a href="#faq" class="px-2 py-1 rounded-lg hover:text-white hover:bg-white/5 transition-colors">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SEKCJA HERO -->
+    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+      <!-- Dynamiczna poświata w tle dopasowana do wybranej puszki w hero -->
+      <div
+        id="hero-ambient-glow"
+        class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] sm:w-[780px] h-[340px] sm:h-[420px] rounded-full blur-3xl opacity-25 transition-colors duration-500"
+        style="background: radial-gradient(circle, #00E5FF 0%, transparent 70%);"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Lewa kolumna: przekaz marki, CTA i kluczowe zalety -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-slate-300 mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Zero kompromisów. Czysta moc.</span>
+              <span class="text-slate-500">•</span>
+              <span class="text-cyan-300 font-medium">330 ml</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.06]">
+              Paliwo dla Twojego tempa.
+              <span class="block mt-2 bg-gradient-to-r from-cyan-300 via-sky-400 to-fuchsia-400 bg-clip-text text-transparent">
+                Zero cukru. Pełen impakt.
+              </span>
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              KRIS ENERGY to precyzyjnie skomponowane napoje energetyczne stworzone do nocnych sesji, treningów, kodowania i intensywnych dni. Wyraziste smaki, czysta formuła i natychmiastowe skupienie bez cukrowego zjazdu.
+            </p>
+
+            <!-- Przyciski CTA -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a
+                href="#smaki"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/25 active:scale-[0.98]"
+              >
+                <span>Zobacz smaki</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <a
+                href="#zestawy"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface hover:bg-slate-800 text-white border border-slate-700/80 hover:border-slate-500 font-bold text-sm sm:text-base transition-all active:scale-[0.98]"
+              >
+                <span>Złóż pakiet 6-pack</span>
+              </a>
+            </div>
+
+            <!-- Kafelki wartości / składników -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+              <div class="glass-card rounded-2xl p-3.5">
+                <div class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Cukier</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-0.5">0g</div>
+                <div class="text-xs text-slate-400 mt-0.5">Bez pustych kalorii</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5">
+                <div class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Witaminy</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-0.5">B6 + B12</div>
+                <div class="text-xs text-slate-400 mt-0.5">Wsparcie metabolizmu</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5">
+                <div class="text-xs font-semibold text-fuchsia-300 uppercase tracking-wider">Tauryna</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-0.5">1000 mg</div>
+                <div class="text-xs text-slate-400 mt-0.5">Stabilny fokus</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5">
+                <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Kofeina</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-0.5">120–200 mg</div>
+                <div class="text-xs text-slate-400 mt-0.5">Dobrana do pory dnia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prawa kolumna: interaktywna puszka showcase z przełącznikiem smaków -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden border border-white/10 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Podgląd na żywo</span>
+                  <h2 id="hero-can-title" class="text-lg sm:text-xl font-extrabold text-white">KRIS ORIGINAL</h2>
+                </div>
+                <span
+                  id="hero-can-caffeine-pill"
+                  class="px-3 py-1 rounded-full text-xs font-bold border"
+                >
+                  150 mg kofeiny
+                </span>
+              </div>
+
+              <!-- Kontener na grafikę SVG puszki -->
+              <div class="relative flex items-center justify-center py-4 sm:py-6 min-h-[300px] sm:min-h-[340px]">
+                <div
+                  id="hero-can-spotlight"
+                  class="absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full blur-2xl opacity-45 animate-pulse-glow transition-colors duration-500"
+                ></div>
+                <div id="hero-can-svg-wrapper" class="relative z-10 w-44 sm:w-52 animate-float-slow transition-all duration-300"></div>
+              </div>
+
+              <!-- Opis wybranego smaku + szybkie dodanie -->
+              <p id="hero-can-hook" class="text-sm text-slate-300 text-center min-h-[40px] mb-4">
+                Klasyczny energetyczny sznyt z chłodnym, rześkim finiszem.
+              </p>
+
+              <!-- Przełącznik pigułek smaków -->
+              <div class="mb-5">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-2 text-center">
+                  Przełącz smak puszki:
+                </div>
+                <div id="hero-flavor-pills" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-800/90">
+                <div>
+                  <div class="text-xs text-slate-400">Cena (330 ml)</div>
+                  <div id="hero-can-price" class="text-xl font-black text-white">6,99 zł</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    id="hero-quickview-btn"
+                    type="button"
+                    class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs sm:text-sm font-semibold border border-white/10 transition-colors"
+                  >
+                    Szczegóły
+                  </button>
+                  <button
+                    id="hero-add-btn"
+                    type="button"
+                    class="px-4 py-2.5 rounded-xl bg-white text-slate-950 hover:bg-cyan-300 text-xs sm:text-sm font-extrabold transition-colors shadow-md"
+                  >
+                    + Do koszyka
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA KATALOGU SMAKÓW -->
+    <section id="smaki" class="py-14 sm:py-20 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Katalog smaków</span>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mt-1">
+              Wybierz swoją dawkę energii
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+              Każda puszka 330 ml zawiera 0 g cukru, zestaw witamin z grupy B oraz precyzyjnie dobraną ilość kofeiny.
+            </p>
+          </div>
+
+          <!-- Sortowanie -->
+          <div class="flex items-center gap-2.5 self-start md:self-auto">
+            <label for="sort-select" class="text-xs sm:text-sm font-medium text-slate-400 whitespace-nowrap">
+              Sortuj:
+            </label>
+            <select
+              id="sort-select"
+              class="bg-surface border border-slate-700/80 text-white text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-cyan-400 transition-colors cursor-pointer"
+            >
+              <option value="featured">Polecane</option>
+              <option value="price-asc">Cena: od najniższej</option>
+              <option value="price-desc">Cena: od najwyższej</option>
+              <option value="caffeine-desc">Najwięcej kofeiny</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Zakładki filtrowania -->
+        <div id="filter-tabs" class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filtruj smaki">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20"
+          >
+            Wszystkie
+          </button>
+          <button
+            type="button"
+            data-filter="fruit-citrus"
+            class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surface text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600"
+          >
+            Owocowe i cytrusowe
+          </button>
+          <button
+            type="button"
+            data-filter="forest"
+            class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surface text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600"
+          >
+            Leśne
+          </button>
+          <button
+            type="button"
+            data-filter="classic"
+            class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surface text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600"
+          >
+            Klasyczne
+          </button>
+        </div>
+
+        <!-- Siatka kart produktów -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SEKCJA ZESTAWÓW / PAKIETÓW -->
+    <section id="zestawy" class="py-14 sm:py-20 border-t border-slate-800/70 bg-charcoal/45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-fuchsia-400">Zestawy i pakiety</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white mt-1">
+            Zapełnij lodówkę i oszczędzaj
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">
+            Gotowe pakiety stworzone z myślą o regularnym zapasie, nocnych maratonach oraz testowaniu pełnej palety smaków KRIS ENERGY.
+          </p>
+        </div>
+
+        <div id="bundles-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SEKCJA SKŁAD I ENERGIA -->
+    <section id="sklad" class="py-14 sm:py-20 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Skład i energia</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
+                Przejrzysta formuła bez zbędnych kompromisów
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                Każda puszka KRIS ENERGY to woda źródlana, kofeina bezwodna, tauryna oraz witaminy B6 i B12 — w wariancie <strong>0 g cukru</strong>. Pozwala to utrzymać równą koncentrację bez nagłych skoków i spadków energii.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">0 g cukru</span>
+                <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">Woda gazowana</span>
+                <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/25">Witaminy B6, B12, niacyna</span>
+                <span class="px-3 py-1.5 rounded-xl bg-purple-500/10 text-purple-300 border border-purple-500/25">Odpowiednie dla wegan</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">Kofeina (120–200 mg / 330 ml)</span>
+                    <span class="text-xs font-bold text-cyan-400">Fokus</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                    Pobudza czujność i pomaga utrzymać koncentrację podczas pracy twórczej, nauki lub treningu.
+                  </p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">Tauryna (1000 mg / 330 ml)</span>
+                    <span class="text-xs font-bold text-fuchsia-400">Wytrzymałość</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                    Klasyczny składnik napojów funkcjonalnych wspierający równowagę elektrolitową i tempo działania.
+                  </p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">Witaminy B6 i B12</span>
+                    <span class="text-xs font-bold text-amber-400">Witalność</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                    Przyczyniają się do zmniejszenia uczucia zmęczenia i znużenia oraz wspierają układ nerwowy.
+                  </p>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">0 g cukru i niska kaloryczność</span>
+                    <span class="text-xs font-bold text-emerald-400">Lekkość</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                    Pełnia smaku owoców, cytrusów i nut leśnych bez ciężkiego syropu cukrowego.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA FAQ -->
+    <section id="faq" class="py-14 sm:py-20 border-t border-slate-800/70 bg-charcoal/35">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">FAQ</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Najczęstsze pytania</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <details class="glass-card rounded-2xl p-5 group" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-white text-sm sm:text-base">
+              <span>Czy ten sklep realizuje prawdziwe zamówienia i płatności?</span>
+              <span class="text-cyan-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Nie — jest to demonstracyjna aplikacja e-commerce przygotowana pod statyczny hosting typu GitHub Pages. Koszyk zapisuje się lokalnie w Twojej przeglądarce (<code class="text-cyan-300">localStorage</code>), a proces zakupu jest pełną symulacją bez pobierania prawdziwych środków.
+            </p>
+          </details>
+
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-white text-sm sm:text-base">
+              <span>Jaki kod rabatowy działa w koszyku demonstracyjnym?</span>
+              <span class="text-cyan-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              W koszyku możesz wpisać kod <strong class="text-cyan-300">KRIS10</strong>, aby zasymulować zniżkę <strong>10%</strong> na wartość koszyka. Darmowa dostawa nalicza się automatycznie od kwoty <strong>69,00 zł</strong>.
+            </p>
+          </details>
+
+          <details class="glass-card rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-white text-sm sm:text-base">
+              <span>Jak dobierać smaki pod kątem zawartości kofeiny?</span>
+              <span class="text-cyan-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Łagodniejszy start zapewnia <strong>KRIS ARBUZ FREEZE</strong> (120 mg), średnią dawkę oferują <strong>KRIS ORIGINAL</strong> (150 mg) oraz <strong>KRIS MANGO TANGO</strong> (160 mg), a maksymalny impuls dają warianty o wysokiej zawartości kofeiny: <strong>KRIS CYTRUS VOLT</strong> (185 mg), <strong>KRIS CZARNA PORZECZKA</strong> (200 mg) oraz <strong>KRIS WIŚNIA SHOCK</strong> (200 mg).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="border-t border-slate-800/80 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <div class="flex items-center justify-center md:justify-start gap-2">
+          <span class="font-black tracking-tight text-white">KRIS ENERGY</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+            GitHub Pages Demo
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1.5 max-w-xl">
+          Wersja demonstracyjna sklepu KRIS ENERGY. Zawartość napojów energetycznych (wysoka zawartość kofeiny) — nie zaleca się stosowania u dzieci, kobiet w ciąży i osób wrażliwych na kofeinę.
+        </p>
+      </div>
+      <div class="text-xs text-slate-500">
+        © <span id="footer-year">2026</span> KRIS ENERGY • Symulacja frontendowa
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL SZYBKIEGO PODGLĄDU PRODUKTU -->
+  <div
+    id="quickview-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qv-title"
+  >
+    <div class="glass-card w-full max-w-2xl rounded-3xl border border-slate-700/80 overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+        <span id="qv-category-badge" class="text-xs font-bold uppercase tracking-wider text-cyan-400">Kategoria</span>
+        <button
+          id="qv-close-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+          aria-label="Zamknij okno podglądu"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div class="sm:col-span-5 flex flex-col items-center justify-center py-2 relative">
+          <div id="qv-glow" class="absolute w-36 h-36 rounded-full blur-2xl opacity-45"></div>
+          <div id="qv-can-wrapper" class="relative z-10 w-36 sm:w-40"></div>
+        </div>
+
+        <div class="sm:col-span-7 space-y-4">
+          <div>
+            <h3 id="qv-title" class="text-2xl font-black text-white">Nazwa smaku</h3>
+            <p id="qv-subtitle" class="text-sm font-medium text-slate-400">Podtytuł</p>
+          </div>
+
+          <p id="qv-description" class="text-sm text-slate-300 leading-relaxed"></p>
+
+          <!-- Tabela wartości i składników -->
+          <div class="grid grid-cols-3 gap-2 text-center bg-obsidian/80 p-3 rounded-2xl border border-slate-800">
+            <div>
+              <div class="text-[11px] text-slate-400">Kofeina</div>
+              <div id="qv-caffeine" class="text-sm font-extrabold text-white mt-0.5">150 mg</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">Cukier</div>
+              <div class="text-sm font-extrabold text-emerald-400 mt-0.5">0 g</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400">Witaminy</div>
+              <div class="text-sm font-extrabold text-amber-300 mt-0.5">B6, B12</div>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400 bg-white/[0.03] p-3 rounded-xl border border-white/5">
+            <span class="font-semibold text-slate-200">Składniki główne:</span>
+            <span id="qv-ingredients">Woda, dwutlenek węgla, tauryna (0,3%), kofeina, kwas cytrynowy, aromaty, witaminy (B6, B12, niacyna).</span>
+          </div>
+
+          <!-- Wybór wariantu opakowania -->
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Wybierz wariant:</div>
+            <div id="qv-pack-options" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between gap-4 border-t border-slate-800">
+            <div>
+              <div class="text-xs text-slate-400">Wybrana cena</div>
+              <div id="qv-total-price" class="text-2xl font-black text-white">6,99 zł</div>
+            </div>
+            <button
+              id="qv-add-btn"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition-all shadow-lg shadow-cyan-500/20"
+            >
+              Dodaj do koszyka
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WYSUWANY KOSZYK (DRAWER) -->
+  <div
+    id="cart-drawer-backdrop"
+    class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-slate-800 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+  >
+    <!-- Nagłówek koszyka -->
+    <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 id="cart-drawer-title" class="text-lg font-extrabold text-white">Twój koszyk</h2>
+        <span id="cart-drawer-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-cyan-400/15 text-cyan-300">
+          0 szt.
+        </span>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+        aria-label="Zamknij koszyk"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Pasek postępu darmowej dostawy -->
+    <div class="px-5 py-3 bg-obsidian/80 border-b border-slate-800/80">
+      <p id="free-shipping-text" class="text-xs font-medium text-slate-300 mb-2">
+        Brakuje <strong class="text-cyan-300">69,00 zł</strong> do darmowej dostawy.
+      </p>
+      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div
+          id="free-shipping-bar"
+          class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Lista pozycji w koszyku -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+    <!-- Stopka koszyka: kod rabatowy, podsumowanie i przycisk symulacji zamówienia -->
+    <div class="p-5 border-t border-slate-800 bg-obsidian/95 space-y-4">
+      <!-- Kod rabatowy -->
+      <div>
+        <div class="flex gap-2">
+          <input
+            id="promo-code-input"
+            type="text"
+            placeholder="Kod rabatowy (np. KRIS10)"
+            class="flex-1 bg-surface border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 uppercase"
+          />
+          <button
+            id="apply-promo-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-bold transition-colors"
+          >
+            Zastosuj
+          </button>
+        </div>
+        <p id="promo-status-msg" class="text-xs mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Podsumowanie kwot -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-400">
+          <span>Wartość produktów</span>
+          <span id="cart-subtotal" class="font-semibold text-slate-200">0,00 zł</span>
+        </div>
+        <div id="cart-discount-row" class="hidden justify-between text-emerald-400">
+          <span>Rabat (<span id="cart-promo-label"></span>)</span>
+          <span id="cart-discount-amount" class="font-bold">-0,00 zł</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>Dostawa</span>
+          <span id="cart-shipping" class="font-semibold text-slate-200">12,99 zł</span>
+        </div>
+        <div class="flex justify-between text-base font-black text-white pt-2 border-t border-slate-800">
+          <span>Do zapłaty</span>
+          <span id="cart-total">0,00 zł</span>
+        </div>
+      </div>
+
+      <button
+        id="open-checkout-btn"
+        type="button"
+        disabled
+        class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/20"
+      >
+        Przejdź do symulacji zamówienia
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL SYMULACJI ZAMÓWIENIA (GITHUB PAGES DEMO) -->
+  <div
+    id="checkout-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+  >
+    <div class="glass-card w-full max-w-xl rounded-3xl border border-slate-700/80 overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Wersja demonstracyjna GitHub Pages</span>
+          <h3 id="checkout-title" class="text-lg sm:text-xl font-black text-white">Symulacja zamówienia</h3>
+        </div>
+        <button
+          id="close-checkout-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+          aria-label="Zamknij symulację zamówienia"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="checkout-body" class="p-6 overflow-y-auto space-y-5">
+        <!-- Formularz symulacji -->
+        <form id="checkout-form" class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 leading-relaxed">
+            <strong>Uwaga:</strong> To jest symulacja zamówienia na potrzeby demonstracji na GitHub Pages. Nie podawaj prawdziwych danych płatniczych ani wrażliwych informacji.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="buyer-name" class="block text-xs font-semibold text-slate-300 mb-1">Imię i nazwisko</label>
+              <input
+                id="buyer-name"
+                type="text"
+                required
+                value="Jan Kowalski"
+                class="w-full bg-obsidian border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+            <div>
+              <label for="buyer-email" class="block text-xs font-semibold text-slate-300 mb-1">E-mail (do potwierdzenia demo)</label>
+              <input
+                id="buyer-email"
+                type="email"
+                required
+                value="jan.kowalski@example.pl"
+                class="w-full bg-obsidian border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="delivery-method" class="block text-xs font-semibold text-slate-300 mb-1">Metoda dostawy (symulacja)</label>
+            <select
+              id="delivery-method"
+              class="w-full bg-obsidian border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+            >
+              <option value="Paczkomat KRIS-BOX 24/7">Paczkomat KRIS-BOX 24/7</option>
+              <option value="Kurier ekspresowy (następny dzień)">Kurier ekspresowy (następny dzień)</option>
+              <option value="Odbiór w punkcie demo KRIS LAB">Odbiór w punkcie demo KRIS LAB</option>
+            </select>
+          </div>
+
+          <!-- Podsumowanie pozycji -->
+          <div class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Podsumowanie koszyka</div>
+            <div id="checkout-items-summary" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></div>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between font-black text-white text-base">
+              <span>Suma symulacji:</span>
+              <span id="checkout-total-price">0,00 zł</span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-emerald-500/20"
+          >
+            Złóż zamówienie demonstracyjne
+          </button>
+        </form>
+
+        <!-- Ekran potwierdzenia zamówienia (ukryty do czasu wysłania formularza) -->
+        <div id="checkout-confirmation" class="hidden text-center py-4 space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mx-auto text-2xl font-black">
+            ✓
+          </div>
+          <div>
+            <h4 class="text-xl sm:text-2xl font-black text-white">Zamówienie zasymulowane!</h4>
+            <p class="text-sm text-slate-300 mt-1">
+              Numer zamówienia demo: <span id="order-ref-number" class="font-mono font-bold text-cyan-300">#KRIS-DEMO-0000</span>
+            </p>
+          </div>
+          <div id="order-receipt-details" class="text-left text-xs sm:text-sm bg-obsidian/80 border border-slate-800 rounded-2xl p-4 space-y-1.5 text-slate-300"></div>
+          <button
+            id="finish-demo-order-btn"
+            type="button"
+            class="w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition-colors"
+          >
+            Wróć do sklepu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTENER NA POWIADOMIENIA TOAST -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <script>
+    /**
+     * KRIS ENERGY — Aplikacja demonstracyjna sklepu e-commerce (GitHub Pages).
+     * Zawiera katalog smaków, generator niestandardowych grafik SVG puszek,
+     * filtrowanie, sortowanie, koszyk z obsługą localStorage, kody rabatowe oraz symulację zamówienia.
+     */
+
+    (function () {
+      const STORAGE_CART_KEY = 'kris_energy_cart_v1';
+      const STORAGE_PROMO_KEY = 'kris_energy_promo_v1';
+      const FREE_SHIPPING_THRESHOLD = 69.0;
+      const SHIPPING_COST = 12.99;
+
+      // Opcje wariantów opakowań dla pojedynczych smaków
+      const PACK_VARIANTS = [
+        { id: 'single', label: 'Pojedyncza puszka 330 ml', cans: 1, multiplier: 1.0, badge: null },
+        { id: 'pack6', label: '6-pack (6 × 330 ml)', cans: 6, multiplier: 6 * 0.9, badge: '-10%' },
+        { id: 'pack12', label: '12-pack (12 × 330 ml)', cans: 12, multiplier: 12 * 0.82, badge: '-18%' },
+      ];
+
+      // Katalog 6 smaków KRIS ENERGY
+      const FLAVORS = [
+        {
+          id: 'original',
+          name: 'KRIS ORIGINAL',
+          subtitle: 'Klasyczny Impuls',
+          category: 'classic',
+          categoryLabel: 'Klasyczny',
+          intensity: 'Średnia kofeina',
+          caffeineMg: 150,
+          sugarG: 0,
+          price: 6.99,
+          featuredRank: 1,
+          hook: 'Elektryczny klasyk z rześkim, czystym finiszem i pewnym uderzeniem energii.',
+          description: 'Ponadczasowy profil energetyczny z nutą cytrusowo-ziołowej świeżości. Idealny na poranny start lub długi dzień przed ekranem.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (150 mg), kwas cytrynowy, aromaty, witaminy (B6, B12, niacyna), substancje słodzące.',
+          accentPrimary: '#00E5FF',
+          accentSecondary: '#2563EB',
+          accentDark: '#071B2E',
+          badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          motif: 'bolt',
+        },
+        {
+          id: 'mango-tango',
+          name: 'KRIS MANGO TANGO',
+          subtitle: 'Tropikalny Wybuch',
+          category: 'fruit-citrus',
+          categoryLabel: 'Owocowy',
+          intensity: 'Średnia kofeina',
+          caffeineMg: 160,
+          sugarG: 0,
+          price: 7.49,
+          featuredRank: 2,
+          hook: 'Soczyste, dojrzałe mango w neonowej oprawie — słoneczna energia bez cukru.',
+          description: 'Gęsty, egzotyczny aromat dojrzałego mango połączony z orzeźwiającym musowaniem. Daje dynamiczny impuls bez słodkiego przesytu.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (160 mg), sok mango z zagęszczonego soku (5%), witaminy (B6, B12), aromaty.',
+          accentPrimary: '#FF9E00',
+          accentSecondary: '#FF5400',
+          accentDark: '#2A1205',
+          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+          motif: 'sunwave',
+        },
+        {
+          id: 'arbuz-freeze',
+          name: 'KRIS ARBUZ FREEZE',
+          subtitle: 'Lodowe Orzeźwienie',
+          category: 'fruit-citrus',
+          categoryLabel: 'Owocowy',
+          intensity: 'Niska-średnia kofeina',
+          caffeineMg: 120,
+          sugarG: 0,
+          price: 7.49,
+          featuredRank: 3,
+          hook: 'Chłodny arbuz z miętowym muśnięciem — lekka, lodowa świeżość na każdą porę.',
+          description: 'Delikatniejszy poziom kofeiny (120 mg) sprawia, że świetnie sprawdza się po południu, na treningu lub gdy szukasz czystego orzeźwienia.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (120 mg), naturalny aromat arbuza i świeżej mięty, witaminy (B6, B12).',
+          accentPrimary: '#2AF598',
+          accentSecondary: '#009EFD',
+          accentDark: '#06241B',
+          badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          motif: 'frost',
+        },
+        {
+          id: 'czarna-porzeczka',
+          name: 'KRIS CZARNA PORZECZKA',
+          subtitle: 'Nocny Fokus',
+          category: 'forest',
+          categoryLabel: 'Leśny',
+          intensity: 'Wysoka kofeina',
+          caffeineMg: 200,
+          sugarG: 0,
+          price: 7.99,
+          featuredRank: 4,
+          hook: 'Głęboka, wyrazista czarna porzeczka i 200 mg kofeiny na nocne sesje skupienia.',
+          description: 'Ciemny, jagodowy charakter o wyraźnej kwasowości i pełnej mocy 200 mg kofeiny. Stworzony, gdy liczy się koncentracja po zmroku.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (200 mg), sok z czarnej porzeczki (4%), witaminy (B6, B12), aromaty leśne.',
+          accentPrimary: '#C084FC',
+          accentSecondary: '#7E22CE',
+          accentDark: '#1E0B36',
+          badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-400/30',
+          motif: 'berry',
+        },
+        {
+          id: 'cytrus-volt',
+          name: 'KRIS CYTRUS VOLT',
+          subtitle: 'Kwaśny Kop',
+          category: 'fruit-citrus',
+          categoryLabel: 'Cytrusowy',
+          intensity: 'Wysoka kofeina',
+          caffeineMg: 185,
+          sugarG: 0,
+          price: 7.49,
+          featuredRank: 5,
+          hook: 'Limonkowy błysk i ostra cytrusowa iskra — natychmiastowe przebudzenie zmysłów.',
+          description: 'Energetyzujące połączenie limonki, skórki cytrynowej i 185 mg kofeiny. Wyrazisty, lekko cierpki profil dla fanów mocnych cytrusów.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (185 mg), kwas cytrynowy, olejki cytrusowe, witaminy (B6, B12).',
+          accentPrimary: '#D9FF00',
+          accentSecondary: '#22C55E',
+          accentDark: '#192605',
+          badgeClass: 'bg-lime-400/15 text-lime-300 border-lime-400/30',
+          motif: 'volt',
+        },
+        {
+          id: 'wisnia-shock',
+          name: 'KRIS WIŚNIA SHOCK',
+          subtitle: 'Czerwony Adrenalina',
+          category: 'fruit-citrus',
+          categoryLabel: 'Owocowy',
+          intensity: 'Wysoka kofeina',
+          caffeineMg: 200,
+          sugarG: 0,
+          price: 7.99,
+          featuredRank: 6,
+          hook: 'Intensywna wiśnia z rubinowym pazurem i pełnymi 200 mg kofeiny na szczytowe tempo.',
+          description: 'Głęboki smak ciemnej wiśni bez grama cukru, podkręcony wysoką dawką kofeiny i witaminami B6/B12.',
+          ingredients: 'Woda, dwutlenek węgla, tauryna (1000 mg), kofeina (200 mg), sok wiśniowy z zagęszczonego soku (4%), witaminy (B6, B12).',
+          accentPrimary: '#FF2A6D',
+          accentSecondary: '#BE123C',
+          accentDark: '#2B0613',
+          badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+          motif: 'shock',
+        },
+      ];
+
+      // Gotowe zestawy / pakiety
+      const BUNDLES = [
+        {
+          id: 'bundle-starter-6',
+          name: 'Pakiet Startowy 6x',
+          badge: 'Bestseller',
+          tagline: '6 puszek KRIS ORIGINAL (330 ml) — pewny zapas na tydzień.',
+          details: 'Zawiera: 6 × KRIS ORIGINAL • Oszczędzasz względem pojedynczych puszek',
+          price: 37.99,
+          originalPrice: 41.94,
+          accent: '#00E5FF',
+          flavorsPreview: ['original'],
+        },
+        {
+          id: 'bundle-night-owl-12',
+          name: 'Zestaw Nocnego Marka 12x',
+          badge: 'Maksymalny Fokus',
+          tagline: '12 puszek wariantów o wysokiej kofeinie (185–200 mg) na długie noce.',
+          details: 'Zawiera: 4 × Czarna Porzeczka, 4 × Wiśnia Shock, 4 × Cytrus Volt',
+          price: 79.99,
+          originalPrice: 93.88,
+          accent: '#C084FC',
+          flavorsPreview: ['czarna-porzeczka', 'wisnia-shock', 'cytrus-volt'],
+        },
+        {
+          id: 'bundle-full-collection-6',
+          name: 'Pełna Kolekcja Smaków 6x',
+          badge: 'Wszystkie 6 smaków',
+          tagline: 'Po jednej puszce z każdego smaku KRIS ENERGY — idealny test całej linii.',
+          details: 'Zawiera: Original, Mango Tango, Arbuz Freeze, Czarna Porzeczka, Cytrus Volt, Wiśnia Shock',
+          price: 39.99,
+          originalPrice: 45.44,
+          accent: '#FF9E00',
+          flavorsPreview: ['original', 'mango-tango', 'arbuz-freeze', 'czarna-porzeczka', 'cytrus-volt', 'wisnia-shock'],
+        },
+      ];
+
+      // Stan aplikacji
+      let state = {
+        activeFilter: 'all',
+        activeSort: 'featured',
+        heroFlavorId: 'original',
+        quickViewFlavorId: 'original',
+        quickViewPackId: 'single',
+        cart: loadCart(),
+        promoCode: loadPromo(),
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CART_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
+        } catch (err) {
+          // Ignorujemy błędy storage w trybach ograniczonych
+        }
+      }
+
+      function loadPromo() {
+        try {
+          return localStorage.getItem(STORAGE_PROMO_KEY) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function savePromo(code) {
+        try {
+          if (code) {
+            localStorage.setItem(STORAGE_PROMO_KEY, code);
+          } else {
+            localStorage.removeItem(STORAGE_PROMO_KEY);
+          }
+        } catch (err) {
+          // Brak dostępu do localStorage
+        }
+      }
+
+      function formatPLN(amount) {
+        return amount.toFixed(2).replace('.', ',') + ' zł';
+      }
+
+      function getFlavorById(id) {
+        return FLAVORS.find((f) => f.id === id) || FLAVORS[0];
+      }
+
+      function getBundleById(id) {
+        return BUNDLES.find((b) => b.id === id);
+      }
+
+      function getPackVariant(id) {
+        return PACK_VARIANTS.find((p) => p.id === id) || PACK_VARIANTS[0];
+      }
+
+      /**
+       * Generuje stylizowaną grafikę SVG puszki 330 ml dla konkretnego smaku.
+       * Zawiera metaliczne krawędzie, gradient, motyw graficzny, kropelki kondensacji i napis KRIS.
+       */
+      function renderCanSVG(flavor, uniqueSuffix = 'card') {
+        const gradId = `canGrad-${flavor.id}-${uniqueSuffix}`;
+        const shineId = `canShine-${flavor.id}-${uniqueSuffix}`;
+        const rimTopId = `rimTop-${flavor.id}-${uniqueSuffix}`;
+        const rimBotId = `rimBot-${flavor.id}-${uniqueSuffix}`;
+
+        let motifSvg = '';
+        if (flavor.motif === 'bolt') {
+          motifSvg = `<path d="M106 116 L84 152 H102 L94 184 L122 144 H103 Z" fill="${flavor.accentPrimary}" opacity="0.95"/>`;
+        } else if (flavor.motif === 'sunwave') {
+          motifSvg = `
+            <circle cx="100" cy="148" r="22" fill="${flavor.accentPrimary}" opacity="0.28"/>
+            <path d="M56 154 Q80 136 100 150 T144 146" stroke="${flavor.accentPrimary}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M62 166 Q84 150 104 162 T138 158" stroke="#FDE047" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+          `;
+        } else if (flavor.motif === 'frost') {
+          motifSvg = `
+            <path d="M100 124 L100 174 M78 149 L122 149 M84 133 L116 165 M116 133 L84 165" stroke="${flavor.accentPrimary}" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+            <circle cx="100" cy="149" r="8" fill="${flavor.accentDark}" stroke="${flavor.accentPrimary}" stroke-width="2.5"/>
+          `;
+        } else if (flavor.motif === 'berry') {
+          motifSvg = `
+            <circle cx="88" cy="152" r="13" fill="${flavor.accentPrimary}" opacity="0.35"/>
+            <circle cx="112" cy="146" r="15" fill="${flavor.accentSecondary}" opacity="0.45"/>
+            <path d="M72 162 Q100 132 128 162" stroke="${flavor.accentPrimary}" stroke-width="3" fill="none" stroke-linecap="round"/>
+          `;
+        } else if (flavor.motif === 'volt') {
+          motifSvg = `
+            <polygon points="100,122 124,149 100,176 76,149" fill="none" stroke="${flavor.accentPrimary}" stroke-width="3"/>
+            <path d="M92 149 H108 M100 141 V157" stroke="${flavor.accentPrimary}" stroke-width="3" stroke-linecap="round"/>
+          `;
+        } else {
+          motifSvg = `
+            <circle cx="90" cy="154" r="12" fill="${flavor.accentPrimary}" opacity="0.4"/>
+            <circle cx="112" cy="150" r="12" fill="${flavor.accentSecondary}" opacity="0.5"/>
+            <path d="M90 142 Q98 124 114 122" stroke="${flavor.accentPrimary}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 200 290" class="w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] select-none" role="img" aria-label="Puszka ${flavor.name}">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${flavor.accentDark}" />
+                <stop offset="22%" stop-color="${flavor.accentSecondary}" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="${flavor.accentPrimary}" stop-opacity="0.32" />
+                <stop offset="78%" stop-color="${flavor.accentSecondary}" stop-opacity="0.68" />
+                <stop offset="100%" stop-color="#06080D" />
+              </linearGradient>
+              <linearGradient id="${shineId}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.24" />
+                <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="${rimTopId}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#64748B" />
+                <stop offset="35%" stop-color="#F1F5F9" />
+                <stop offset="70%" stop-color="#94A3B8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="${rimBotId}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="40%" stop-color="#E2E8F0" />
+                <stop offset="75%" stop-color="#64748B" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+            </defs>
+
+            <!-- Cień na podłożu -->
+            <ellipse cx="100" cy="274" rx="56" ry="9" fill="${flavor.accentPrimary}" opacity="0.22" />
+
+            <!-- Górna krawędź i pierścień puszki -->
+            <rect x="44" y="18" width="112" height="14" rx="7" fill="url(#${rimTopId})" />
+            <path d="M40 32 Q40 42 50 44 L150 44 Q160 42 160 32 Z" fill="#1E293B" />
+
+            <!-- Korpus puszki -->
+            <rect x="38" y="42" width="124" height="214" rx="14" fill="#0B0E17" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+            <rect x="38" y="42" width="124" height="214" rx="14" fill="url(#${gradId})" />
+
+            <!-- Neonowy pas graficzny na etykiecie -->
+            <path d="M39 86 L161 72 L161 206 L39 220 Z" fill="#090C14" fill-opacity="0.62" />
+            <line x1="39" y1="86" x2="161" y2="72" stroke="${flavor.accentPrimary}" stroke-width="2.5" opacity="0.9" />
+            <line x1="39" y1="220" x2="161" y2="206" stroke="${flavor.accentPrimary}" stroke-width="2" opacity="0.7" />
+
+            <!-- Motyw smaku -->
+            ${motifSvg}
+
+            <!-- Typografia marki na puszce -->
+            <text x="100" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="4">
+              KRIS
+            </text>
+            <text x="100" y="102" text-anchor="middle" fill="${flavor.accentPrimary}" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="2.2">
+              ENERGY • 0G SUGAR
+            </text>
+
+            <text x="100" y="201" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="10" letter-spacing="1.4">
+              ${flavor.name.replace('KRIS ', '')}
+            </text>
+            <text x="100" y="236" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="1.5">
+              330 ML • ${flavor.caffeineMg} MG
+            </text>
+
+            <!-- Metaliczny połysk i kropelki kondensacji -->
+            <rect x="38" y="42" width="124" height="214" rx="14" fill="url(#${shineId})" pointer-events="none" />
+            <circle cx="56" cy="96" r="2.2" fill="#FFFFFF" opacity="0.45" />
+            <circle cx="61" cy="112" r="1.5" fill="#FFFFFF" opacity="0.35" />
+            <circle cx="144" cy="128" r="2.4" fill="#FFFFFF" opacity="0.4" />
+            <circle cx="139" cy="176" r="1.8" fill="#FFFFFF" opacity="0.35" />
+            <circle cx="54" cy="192" r="2" fill="#FFFFFF" opacity="0.3" />
+
+            <!-- Dolna krawędź puszki -->
+            <path d="M40 256 Q40 264 52 266 L148 266 Q160 264 160 256 Z" fill="url(#${rimBotId})" />
+          </svg>
+        `;
+      }
+
+      // Wyświetlanie powiadomień toast
+      function showToast(message, accentColor = '#00E5FF') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast-anim pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface/95 border border-slate-700/90 shadow-2xl backdrop-blur-md text-xs sm:text-sm text-white';
+        toast.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${accentColor}; box-shadow: 0 0 10px ${accentColor};"></span>
+          <span class="font-medium leading-snug">${message}</span>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2600);
+      }
+
+      // Renderowanie interaktywnego showcase'u w sekcji Hero
+      function renderHeroShowcase() {
+        const flavor = getFlavorById(state.heroFlavorId);
+        document.getElementById('hero-can-title').textContent = flavor.name;
+        document.getElementById('hero-can-hook').textContent = flavor.hook;
+        document.getElementById('hero-can-price').textContent = formatPLN(flavor.price);
+
+        const pill = document.getElementById('hero-can-caffeine-pill');
+        pill.textContent = `${flavor.caffeineMg} mg kofeiny`;
+        pill.className = `px-3 py-1 rounded-full text-xs font-bold border ${flavor.badgeClass}`;
+
+        document.getElementById('hero-can-svg-wrapper').innerHTML = renderCanSVG(flavor, 'hero');
+        document.getElementById('hero-can-spotlight').style.backgroundColor = flavor.accentPrimary;
+        document.getElementById('hero-ambient-glow').style.background =
+          `radial-gradient(circle, ${flavor.accentPrimary} 0%, transparent 70%)`;
+
+        const pillsContainer = document.getElementById('hero-flavor-pills');
+        pillsContainer.innerHTML = FLAVORS.map((f) => {
+          const isSelected = f.id === flavor.id;
+          const shortLabel = f.name.replace('KRIS ', '');
+          return `
+            <button
+              type="button"
+              data-hero-flavor="${f.id}"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all border ${
+                isSelected
+                  ? 'bg-white text-slate-950 border-white shadow-sm'
+                  : 'bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/25 hover:text-white'
+              }"
+            >
+              ${shortLabel}
+            </button>
+          `;
+        }).join('');
+
+        pillsContainer.querySelectorAll('[data-hero-flavor]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.heroFlavorId = btn.getAttribute('data-hero-flavor');
+            renderHeroShowcase();
+          });
+        });
+
+        document.getElementById('hero-add-btn').onclick = () => {
+          addToCart({
+            id: `flavor-${flavor.id}-single`,
+            name: `${flavor.name} — ${flavor.subtitle}`,
+            variantLabel: 'Pojedyncza puszka 330 ml',
+            unitPrice: flavor.price,
+            quantity: 1,
+            flavorId: flavor.id,
+            accent: flavor.accentPrimary,
+          });
+        };
+
+        document.getElementById('hero-quickview-btn').onclick = () => {
+          openQuickView(flavor.id, 'single');
+        };
+      }
+
+      // Filtrowanie i sortowanie katalogu smaków
+      function getFilteredAndSortedFlavors() {
+        let list = FLAVORS.filter((flavor) => {
+          if (state.activeFilter === 'all') return true;
+          if (state.activeFilter === 'fruit-citrus') return flavor.category === 'fruit-citrus';
+          if (state.activeFilter === 'forest') return flavor.category === 'forest';
+          if (state.activeFilter === 'classic') return flavor.category === 'classic';
+          return true;
+        });
+
+        if (state.activeSort === 'price-asc') {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (state.activeSort === 'price-desc') {
+          list = [...list].sort((a, b) => b.price - a.price);
+        } else if (state.activeSort === 'caffeine-desc') {
+          list = [...list].sort((a, b) => b.caffeineMg - a.caffeineMg);
+        } else {
+          list = [...list].sort((a, b) => a.featuredRank - b.featuredRank);
+        }
+
+        return list;
+      }
+
+      // Renderowanie siatki produktów
+      function renderProductsGrid() {
+        const grid = document.getElementById('products-grid');
+        const items = getFilteredAndSortedFlavors();
+
+        grid.innerHTML = items.map((flavor) => {
+          return `
+            <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+              <!-- Delikatna poświata w rogu karty -->
+              <div
+                class="pointer-events-none absolute -right-12 -top-12 w-36 h-36 rounded-full blur-2xl opacity-15 group-hover:opacity-30 transition-opacity"
+                style="background-color: ${flavor.accentPrimary};"
+              ></div>
+
+              <div>
+                <!-- Górny rząd odznak -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${flavor.badgeClass}">
+                    ${flavor.categoryLabel}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400">
+                    ${flavor.intensity}
+                  </span>
+                </div>
+
+                <!-- Grafika SVG puszki -->
+                <div class="my-3 flex items-center justify-center py-2">
+                  <div class="w-32 sm:w-36 group-hover:scale-105 transition-transform duration-300">
+                    ${renderCanSVG(flavor, 'grid')}
+                  </div>
+                </div>
+
+                <!-- Nazwa i podtytuł -->
+                <div class="mt-2">
+                  <h3 class="text-lg sm:text-xl font-black text-white tracking-tight">${flavor.name}</h3>
+                  <p class="text-xs sm:text-sm font-semibold" style="color: ${flavor.accentPrimary};">${flavor.subtitle}</p>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                  ${flavor.hook}
+                </p>
+
+                <!-- Pigułki składników -->
+                <div class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] text-slate-200 border border-white/10">
+                    ${flavor.caffeineMg} mg kofeiny
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                    0g cukru
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    Wit. B6/B12
+                  </span>
+                </div>
+              </div>
+
+              <!-- Cena i przyciski akcji -->
+              <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400">330 ml</div>
+                  <div class="text-xl font-black text-white">${formatPLN(flavor.price)}</div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-quickview="${flavor.id}"
+                    class="px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-slate-200 text-xs font-bold border border-white/10 transition-colors"
+                  >
+                    Szybki podgląd
+                  </button>
+                  <button
+                    type="button"
+                    data-add-flavor="${flavor.id}"
+                    class="px-3.5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold transition-colors shadow-md shadow-cyan-500/15"
+                  >
+                    Dodaj
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-quickview]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openQuickView(btn.getAttribute('data-quickview'), 'single');
+          });
+        });
+
+        grid.querySelectorAll('[data-add-flavor]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const flavor = getFlavorById(btn.getAttribute('data-add-flavor'));
+            addToCart({
+              id: `flavor-${flavor.id}-single`,
+              name: `${flavor.name} — ${flavor.subtitle}`,
+              variantLabel: 'Pojedyncza puszka 330 ml',
+              unitPrice: flavor.price,
+              quantity: 1,
+              flavorId: flavor.id,
+              accent: flavor.accentPrimary,
+            });
+          });
+        });
+      }
+
+      // Renderowanie gotowych zestawów
+      function renderBundlesGrid() {
+        const grid = document.getElementById('bundles-grid');
+        grid.innerHTML = BUNDLES.map((bundle) => {
+          const cansPreview = bundle.flavorsPreview.map((fid, idx) => {
+            const f = getFlavorById(fid);
+            return `<div class="w-14 sm:w-16 -ml-2 first:ml-0 transition-transform hover:-translate-y-1" style="z-index: ${10 - idx};">${renderCanSVG(f, `bundle-${bundle.id}-${idx}`)}</div>`;
+          }).join('');
+
+          return `
+            <article class="glass-card rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-white/25 transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/[0.06] text-white border border-white/15">
+                    ${bundle.badge}
+                  </span>
+                  <span class="text-xs font-bold text-emerald-400">
+                    Oszczędzasz ${formatPLN(bundle.originalPrice - bundle.price)}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-center py-3 min-h-[135px]">
+                  <div class="flex items-end justify-center">${cansPreview}</div>
+                </div>
+
+                <h3 class="text-xl font-black text-white mt-2">${bundle.name}</h3>
+                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">${bundle.tagline}</p>
+                <p class="text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800/80">${bundle.details}</p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs line-through text-slate-500">${formatPLN(bundle.originalPrice)}</div>
+                  <div class="text-2xl font-black text-white">${formatPLN(bundle.price)}</div>
+                </div>
+                <button
+                  type="button"
+                  data-add-bundle="${bundle.id}"
+                  class="px-4 py-3 rounded-xl bg-white hover:bg-cyan-300 text-slate-950 text-xs sm:text-sm font-extrabold transition-colors shadow-md"
+                >
+                  Dodaj zestaw
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-add-bundle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const bundle = getBundleById(btn.getAttribute('data-add-bundle'));
+            if (!bundle) return;
+            addToCart({
+              id: `bundle-${bundle.id}`,
+              name: bundle.name,
+              variantLabel: 'Zestaw promocyjny',
+              unitPrice: bundle.price,
+              quantity: 1,
+              flavorId: bundle.flavorsPreview[0] || 'original',
+              accent: bundle.accent,
+            });
+          });
+        });
+      }
+
+      // Obsługa modala szybkiego podglądu produktu
+      function openQuickView(flavorId, initialPackId = 'single') {
+        state.quickViewFlavorId = flavorId;
+        state.quickViewPackId = initialPackId;
+
+        const flavor = getFlavorById(flavorId);
+        const modal = document.getElementById('quickview-modal');
+
+        document.getElementById('qv-category-badge').textContent = `${flavor.categoryLabel} • ${flavor.intensity}`;
+        document.getElementById('qv-title').textContent = flavor.name;
+        document.getElementById('qv-subtitle').textContent = flavor.subtitle;
+        document.getElementById('qv-description').textContent = flavor.description;
+        document.getElementById('qv-caffeine').textContent = `${flavor.caffeineMg} mg`;
+        document.getElementById('qv-ingredients').textContent = flavor.ingredients;
+        document.getElementById('qv-glow').style.backgroundColor = flavor.accentPrimary;
+        document.getElementById('qv-can-wrapper').innerHTML = renderCanSVG(flavor, 'qv');
+
+        renderQuickViewPacks();
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function renderQuickViewPacks() {
+        const flavor = getFlavorById(state.quickViewFlavorId);
+        const container = document.getElementById('qv-pack-options');
+
+        container.innerHTML = PACK_VARIANTS.map((pack) => {
+          const packPrice = Number((flavor.price * pack.multiplier).toFixed(2));
+          const isSelected = pack.id === state.quickViewPackId;
+          return `
+            <button
+              type="button"
+              data-pack-id="${pack.id}"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                isSelected
+                  ? 'bg-cyan-400/15 border-cyan-400 text-white'
+                  : 'bg-obsidian/70 border-slate-800 text-slate-300 hover:border-slate-600'
+              }"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold">${pack.label}</span>
+                ${
+                  pack.badge
+                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300">${pack.badge}</span>`
+                    : ''
+                }
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold text-white">${formatPLN(packPrice)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const activePack = getPackVariant(state.quickViewPackId);
+        const totalPrice = Number((flavor.price * activePack.multiplier).toFixed(2));
+        document.getElementById('qv-total-price').textContent = formatPLN(totalPrice);
+
+        container.querySelectorAll('[data-pack-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.quickViewPackId = btn.getAttribute('data-pack-id');
+            renderQuickViewPacks();
+          });
+        });
+
+        document.getElementById('qv-add-btn').onclick = () => {
+          const pack = getPackVariant(state.quickViewPackId);
+          const price = Number((flavor.price * pack.multiplier).toFixed(2));
+          addToCart({
+            id: `flavor-${flavor.id}-${pack.id}`,
+            name: `${flavor.name} — ${flavor.subtitle}`,
+            variantLabel: pack.label,
+            unitPrice: price,
+            quantity: 1,
+            flavorId: flavor.id,
+            accent: flavor.accentPrimary,
+          });
+          closeQuickView();
+        };
+      }
+
+      function closeQuickView() {
+        const modal = document.getElementById('quickview-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Operacje na koszyku
+      function addToCart(item) {
+        const existing = state.cart.find((c) => c.id === item.id);
+        if (existing) {
+          existing.quantity += item.quantity || 1;
+        } else {
+          state.cart.push({ ...item, quantity: item.quantity || 1 });
+        }
+        saveCart();
+        renderCart();
+        showToast(`Dodano: <strong>${item.name}</strong> (${item.variantLabel})`, item.accent || '#00E5FF');
+      }
+
+      function updateCartQty(itemId, delta) {
+        const idx = state.cart.findIndex((c) => c.id === itemId);
+        if (idx === -1) return;
+        const nextQty = state.cart[idx].quantity + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+        } else {
+          state.cart[idx].quantity = nextQty;
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeCartItem(itemId) {
+        state.cart = state.cart.filter((c) => c.id !== itemId);
+        saveCart();
+        renderCart();
+      }
+
+      function calculateTotals() {
+        const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+        const totalUnits = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+        const hasKris10 = state.promoCode === 'KRIS10' && subtotal > 0;
+        const discount = hasKris10 ? subtotal * 0.1 : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const qualifiesFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD || afterDiscount === 0;
+        const shipping = afterDiscount === 0 ? 0 : qualifiesFreeShipping ? 0 : SHIPPING_COST;
+        const total = afterDiscount + shipping;
+
+        return {
+          subtotal,
+          totalUnits,
+          discount,
+          afterDiscount,
+          shipping,
+          total,
+          hasKris10,
+          missingForFreeShipping: Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount),
+          shippingProgressPct: Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100)),
+        };
+      }
+
+      function renderCart() {
+        const totals = calculateTotals();
+
+        // Liczniki w nagłówku i szufladzie
+        const badge = document.getElementById('cart-count-badge');
+        badge.textContent = String(totals.totalUnits);
+        badge.classList.add('scale-110');
+        setTimeout(() => badge.classList.remove('scale-110'), 180);
+
+        document.getElementById('cart-drawer-count').textContent = `${totals.totalUnits} szt.`;
+
+        // Pasek darmowej dostawy
+        const freeShipText = document.getElementById('free-shipping-text');
+        const freeShipBar = document.getElementById('free-shipping-bar');
+        freeShipBar.style.width = `${totals.shippingProgressPct}%`;
+
+        if (totals.afterDiscount === 0) {
+          freeShipText.innerHTML = `Dodaj produkty za <strong class="text-cyan-300">${formatPLN(FREE_SHIPPING_THRESHOLD)}</strong>, aby uzyskać darmową dostawę.`;
+        } else if (totals.missingForFreeShipping > 0) {
+          freeShipText.innerHTML = `Brakuje <strong class="text-cyan-300">${formatPLN(totals.missingForFreeShipping)}</strong> do darmowej dostawy.`;
+        } else {
+          freeShipText.innerHTML = `<span class="text-emerald-400 font-bold">✓ Odblokowano darmową dostawę!</span>`;
+        }
+
+        // Pozycje w koszyku
+        const container = document.getElementById('cart-items-container');
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-2xl mb-3">⚡</div>
+              <h3 class="text-base font-bold text-white">Twój koszyk jest pusty</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xs">
+                Wybierz smak z katalogu lub dodaj gotowy pakiet, aby zasymulować zamówienie.
+              </p>
+            </div>
+          `;
+        } else {
+          container.innerHTML = state.cart.map((item) => {
+            const flavor = getFlavorById(item.flavorId);
+            const lineTotal = item.unitPrice * item.quantity;
+            return `
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-obsidian/80 border border-slate-800/90">
+                <div class="w-11 shrink-0">${renderCanSVG(flavor, `cart-${item.id.replace(/[^a-zA-Z0-9]/g, '')}`)}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold text-white truncate">${item.name}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${item.variantLabel}</div>
+                  <div class="text-xs font-bold text-cyan-300 mt-1">${formatPLN(lineTotal)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-qty-minus="${item.id}"
+                    class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white font-bold text-sm flex items-center justify-center transition-colors"
+                    aria-label="Zmniejsz ilość"
+                  >
+                    −
+                  </button>
+                  <span class="w-6 text-center text-xs font-extrabold text-white">${item.quantity}</span>
+                  <button
+                    type="button"
+                    data-qty-plus="${item.id}"
+                    class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white font-bold text-sm flex items-center justify-center transition-colors"
+                    aria-label="Zwiększ ilość"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    data-remove-item="${item.id}"
+                    class="ml-1 w-7 h-7 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs flex items-center justify-center transition-colors"
+                    aria-label="Usuń pozycję"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          container.querySelectorAll('[data-qty-minus]').forEach((btn) => {
+            btn.addEventListener('click', () => updateCartQty(btn.getAttribute('data-qty-minus'), -1));
+          });
+          container.querySelectorAll('[data-qty-plus]').forEach((btn) => {
+            btn.addEventListener('click', () => updateCartQty(btn.getAttribute('data-qty-plus'), 1));
+          });
+          container.querySelectorAll('[data-remove-item]').forEach((btn) => {
+            btn.addEventListener('click', () => removeCartItem(btn.getAttribute('data-remove-item')));
+          });
+        }
+
+        // Podsumowanie i kod rabatowy
+        const promoInput = document.getElementById('promo-code-input');
+        const promoMsg = document.getElementById('promo-status-msg');
+        if (state.promoCode) {
+          promoInput.value = state.promoCode;
+        }
+
+        const discountRow = document.getElementById('cart-discount-row');
+        if (totals.hasKris10) {
+          discountRow.classList.remove('hidden');
+          discountRow.classList.add('flex');
+          document.getElementById('cart-promo-label').textContent = 'KRIS10 -10%';
+          document.getElementById('cart-discount-amount').textContent = `-${formatPLN(totals.discount)}`;
+          promoMsg.textContent = 'Aktywowano kod KRIS10 (-10% na produkty).';
+          promoMsg.className = 'text-xs mt-1.5 text-emerald-400';
+          promoMsg.classList.remove('hidden');
+        } else {
+          discountRow.classList.add('hidden');
+          discountRow.classList.remove('flex');
+          if (!promoMsg.classList.contains('text-rose-400')) {
+            promoMsg.classList.add('hidden');
+          }
+        }
+
+        document.getElementById('cart-subtotal').textContent = formatPLN(totals.subtotal);
+        document.getElementById('cart-shipping').textContent =
+          totals.afterDiscount === 0 ? '0,00 zł' : totals.shipping === 0 ? 'DARMOWA' : formatPLN(totals.shipping);
+        document.getElementById('cart-total').textContent = formatPLN(totals.total);
+
+        document.getElementById('open-checkout-btn').disabled = state.cart.length === 0;
+      }
+
+      // Otwieranie i zamykanie koszyka
+      function openCart() {
+        document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+        const drawer = document.getElementById('cart-drawer');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCart() {
+        const drawer = document.getElementById('cart-drawer');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+        }, 280);
+      }
+
+      // Modal symulacji zamówienia
+      function openCheckoutModal() {
+        if (state.cart.length === 0) return;
+        const totals = calculateTotals();
+        const modal = document.getElementById('checkout-modal');
+        const form = document.getElementById('checkout-form');
+        const confirmation = document.getElementById('checkout-confirmation');
+
+        form.classList.remove('hidden');
+        confirmation.classList.add('hidden');
+
+        document.getElementById('checkout-items-summary').innerHTML = state.cart.map((item) => `
+          <div class="flex justify-between gap-2">
+            <span class="truncate">${item.quantity} × ${item.name} (${item.variantLabel})</span>
+            <span class="font-semibold text-white shrink-0">${formatPLN(item.unitPrice * item.quantity)}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('checkout-total-price').textContent = formatPLN(totals.total);
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeCheckoutModal() {
+        const modal = document.getElementById('checkout-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Inicjalizacja nasłuchiwania zdarzeń
+      function bindEvents() {
+        // Zakładki filtrów
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            state.activeFilter = tab.getAttribute('data-filter');
+            document.querySelectorAll('.filter-tab').forEach((t) => {
+              const active = t === tab;
+              t.className = active
+                ? 'filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20'
+                : 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-surface text-slate-300 hover:text-white border border-slate-800 hover:border-slate-600';
+            });
+            renderProductsGrid();
+          });
+        });
+
+        // Sortowanie
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+          state.activeSort = e.target.value;
+          renderProductsGrid();
+        });
+
+        // Szybki podgląd — zamykanie
+        document.getElementById('qv-close-btn').addEventListener('click', closeQuickView);
+        document.getElementById('quickview-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'quickview-modal') closeQuickView();
+        });
+
+        // Koszyk — otwieranie i zamykanie
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        document.getElementById('cart-drawer-backdrop').addEventListener('click', closeCart);
+
+        // Kod rabatowy KRIS10
+        document.getElementById('apply-promo-btn').addEventListener('click', () => {
+          const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+          const msg = document.getElementById('promo-status-msg');
+          if (!code) {
+            state.promoCode = '';
+            savePromo('');
+            msg.classList.add('hidden');
+            renderCart();
+            return;
+          }
+
+          if (code === 'KRIS10') {
+            state.promoCode = 'KRIS10';
+            savePromo('KRIS10');
+            showToast('Zastosowano kod rabatowy KRIS10 (-10%)!', '#34D399');
+            renderCart();
+          } else {
+            msg.textContent = 'Nieznany kod w wersji demo. Spróbuj wpisać: KRIS10';
+            msg.className = 'text-xs mt-1.5 text-rose-400';
+            msg.classList.remove('hidden');
+          }
+        });
+
+        // Symulacja zamówienia
+        document.getElementById('open-checkout-btn').addEventListener('click', () => {
+          closeCart();
+          openCheckoutModal();
+        });
+
+        document.getElementById('close-checkout-btn').addEventListener('click', closeCheckoutModal);
+        document.getElementById('checkout-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'checkout-modal') closeCheckoutModal();
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const totals = calculateTotals();
+          const buyerName = document.getElementById('buyer-name').value.trim() || 'Klient Demo';
+          const buyerEmail = document.getElementById('buyer-email').value.trim() || 'demo@example.pl';
+          const deliveryMethod = document.getElementById('delivery-method').value;
+          const randomCode = Math.floor(1000 + Math.random() * 9000);
+
+          document.getElementById('order-ref-number').textContent = `#KRIS-DEMO-${randomCode}`;
+          document.getElementById('order-receipt-details').innerHTML = `
+            <div><strong class="text-white">Odbiorca (symulacja):</strong> ${buyerName} (${buyerEmail})</div>
+            <div><strong class="text-white">Dostawa:</strong> ${deliveryMethod}</div>
+            <div><strong class="text-white">Liczba pozycji:</strong> ${totals.totalUnits} szt.</div>
+            <div><strong class="text-white">Kwota demonstracyjna:</strong> ${formatPLN(totals.total)}</div>
+            <div class="text-[11px] text-slate-400 pt-1">Brak rzeczywistej płatności — tryb statycznego podglądu GitHub Pages.</div>
+          `;
+
+          document.getElementById('checkout-form').classList.add('hidden');
+          document.getElementById('checkout-confirmation').classList.remove('hidden');
+
+          // Wyczyszczenie koszyka po symulacji zamówienia
+          state.cart = [];
+          saveCart();
+          renderCart();
+        });
+
+        document.getElementById('finish-demo-order-btn').addEventListener('click', closeCheckoutModal);
+
+        // Obsługa klawisza Escape dla modali i szuflady
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeQuickView();
+            closeCheckoutModal();
+            closeCart();
+          }
+        });
+      }
+
+      // Start aplikacji
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+        renderHeroShowcase();
+        renderProductsGrid();
+        renderBundlesGrid();
+        renderCart();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
